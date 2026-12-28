@@ -552,6 +552,9 @@ export function invalidateQuotaCacheOnStatus(args: {
  */
 export function registerGenericQuotaFetchers(): void {
   for (const provider of USAGE_FETCHER_PROVIDERS) {
+    // Token Harbor reports separate, rounded meters for free routes and Pass
+    // coverage, not one routing cap. Do not probe its dashboard on inference.
+    if (provider === "tokenharbor") continue;
     if (getQuotaFetcher(provider)) continue; // bespoke fetcher already registered — leave it alone
     registerQuotaFetcher(provider, fetchGenericQuota);
   }

@@ -643,6 +643,8 @@ export async function maybeClearRecoveredQuotaState(
   connection: ProviderConnectionLike,
   usage: JsonRecord
 ): Promise<ProviderConnectionLike> {
+  // A free or Pass meter is never evidence of recovered account-wide capacity.
+  if (connection.provider === "tokenharbor") return connection;
   if (!hasUsableQuota(usage)) return connection;
   if (isTerminalStatusForQuotaRecovery(connection.testStatus)) return connection;
   // Google keeps reporting Antigravity quota for an account blocked by 403 VALIDATION_REQUIRED,

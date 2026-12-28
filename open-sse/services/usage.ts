@@ -105,6 +105,7 @@ import { getAgentrouterUsage } from "./usage/agentrouter.ts";
 import { getKilocodeUsage } from "./usage/kilocode.ts";
 import { getMegabrainUsage } from "./usage/megabrain.ts";
 import { getChatPlaygroundUsage } from "./usage/chatplayground.ts";
+import { getTokenHarborUsage } from "./usage/tokenharbor.ts";
 import { getTokenRouterUsage } from "./usage/tokenrouter.ts";
 import { getCloudflareAiUsage } from "./usage/cloudflareAi.ts";
 import { getGroqUsage } from "./usage/groq.ts";
@@ -351,6 +352,8 @@ export async function getUsageForProvider(
       return await getSyntxUsage(apiKey, accessToken, providerSpecificData, id || "");
     case "agentrouter":
       return await getAgentrouterUsage(id, connection);
+    case "tokenharbor":
+      return await getTokenHarborUsage(apiKey || "");
     case "tokenrouter":
       return await getTokenRouterUsage(apiKey || "", providerSpecificData);
     case "kilocode":

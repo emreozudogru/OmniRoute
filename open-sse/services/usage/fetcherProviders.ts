@@ -121,6 +121,8 @@ export const USAGE_FETCHER_PROVIDERS = [
   "agentrouter",
   // TokenRouter Management API (optional Management Key in consoleApiKey)
   "tokenrouter",
+  // Token Harbor account-wide free and Pass allowance meters (read-only).
+  "tokenharbor",
   "kilocode",
   // StepFun account balance (GET /v1/accounts; base URL override selects
   // China vs international platform, mirroring the chat path)

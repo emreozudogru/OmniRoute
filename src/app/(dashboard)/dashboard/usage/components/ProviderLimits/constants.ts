@@ -26,6 +26,7 @@ export const PROVIDER_LABEL: Record<string, string> = {
   nanogpt: "NanoGPT",
   nan: "NaN.Builders",
   apmix: "Apmix",
+  tokenharbor: "Token Harbor",
   deepseek: "DeepSeek",
   "xai-oauth": "xAI OAuth (Grok)",
   "grok-cli": "Grok Build",

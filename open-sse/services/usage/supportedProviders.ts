@@ -110,6 +110,8 @@ export const USAGE_SUPPORTED_PROVIDERS: readonly string[] = [
   "agentrouter",
   // TokenRouter wallet + per-key quota (optional Management Key in consoleApiKey)
   "tokenrouter",
+  // Token Harbor account-wide free and Pass allowance meters (read-only).
+  "tokenharbor",
   // Kilo Code personal USD balance (GET /api/profile/balance, existing OAuth token)
   "kilocode",
   // MegaBrain plan session + weekly limits (GET /api/profile/limits, OAuth token or mb-v1 key)

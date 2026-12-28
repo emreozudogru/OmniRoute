@@ -575,6 +575,13 @@ function looksLikeMoonshotBalance(data: any): boolean {
 
 function parseProviderQuotas(providerId: string, data: any) {
   if (looksLikeMoonshotBalance(data)) return parseMoonshotBalance(data);
+  // Keep the last observation until the account is polled again. An elapsed reset
+  // alone cannot confirm the new week's usage or a change in Pass/Free status.
+  if (providerId === "tokenharbor") {
+    return quotaEntries(data).map(([name, q]) =>
+      normalizeQuotaEntry(name, q, { used: q.used, remainingPercentage: q.remainingPercentage })
+    );
+  }
   if (providerId === "github") return parseGithub(data);
   if (GLM_FAMILY_PROVIDERS.includes(providerId)) return parseGlmFamily(data);
   if (providerId === "antigravity" || providerId === "agy") return parseAntigravity(data);
